@@ -1,0 +1,125 @@
+ <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Para Minha Esposa</title>
+<style>
+    body {
+        background: linear-gradient(to right, #fce4ec, #f8bbd0);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+        animation: fadeIn 1s;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .card {
+        background: white;
+        width: 350px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        padding: 20px;
+        cursor: pointer;
+        transition: transform 0.5s, box-shadow 0.5s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    .title {
+        font-size: 24px;
+        font-weight: bold;
+        color: #d63384;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+    }
+
+    .title::after {
+        content: "";
+        display: block;
+        width: 80%;
+        height: 5px;
+        background: #f8bbd0;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: -10px;
+        z-index: -1;
+        transition: width 0.5s;
+    }
+
+    .title:hover::after {
+        width: 100%;
+    }
+
+    .content {
+        margin-top: 20px;
+        display: none; /* Inicialmente escondido */
+        font-size: 18px;
+        color: #444;
+        line-height: 1.6;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .content.show {
+        display: block; /* Mostrar quando a classe show é adicionada */
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .heart {
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        font-size: 24px;
+        color: #d63384;
+        transition: transform 0.5s;
+    }
+
+    .card:hover .heart {
+        transform: scale(1.2);
+    }
+</style>
+
+<script>
+    function abrirCarta() {
+        const content = document.getElementById("conteudo");
+        content.classList.toggle("show"); // Adiciona ou remove a classe show
+    }
+</script>
+
+</head>
+<body>
+
+<div class="card" onclick="abrirCarta()">
+    <div class="title"> Clique para abrir sua cartinha <br> 💌</div>
+    <div class="content" id="conteudo">
+        
+        ❤️ <b>Minha Manguinha</b>,<br>
+        Quero que você saiba o quanto você ilumina os meus dias e torna minha vida muito mais leve. Sua presença é um presente🎁 . Sou imensamente grato por cada sorriso seu 😊, cada abraço apertado 🤗 e todos os momentos únicos que compartilhamos. 🥰<br>
+        Você é uma mulher incrível, suficiente, gentil 💖, inteligente 🧠, amorosa... paralavra nao são suficiente para te descrever. Às vezes, reconheço que posso ser grosso e soltar algumas besteiras, mas saiba que isso nunca foi minha intenção. Você merece todo o carinho e amor do mundo. 🌹<br>
+        Desculpe por qualquer palavra que tenha te machucado. 🙏 Estou aqui para te abraçar e fazer você se sentir especial ✨, como realmente é. Sempre quero te mimar e te dar presentinhos 🎀, porque você é tudo para mim. 
+        <br>
+        Para sempre seu Pundizinho 🍮💖
+        <br><br><br>
+    </div>
+    <div class="heart">❤️</div>
+</div>
+
+</body>
+</html>
